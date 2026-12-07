@@ -165,11 +165,12 @@ let tt;function toast(m){const e=$('#toast');e.textContent=m;e.hidden=false;clea
 async function copy(text){try{await navigator.clipboard.writeText(text);toast('Copiat.')}catch{$('#dlgX').value=text;$('#dlg').showModal();$('#dlgX').select()}}
 $('#dlgC').onclick=()=>$('#dlg').close();
 function show(logged){$('#login').hidden=logged;$('#main').hidden=!logged}
+function jsonp(u){return new Promise((ok,ko)=>{const n='cb'+Date.now()+Math.floor(Math.random()*1e4),sc=document.createElement('script');const end=()=>{delete window[n];sc.remove()};const t=setTimeout(()=>{end();ko(new Error('timeout'))},20000);window[n]=d=>{clearTimeout(t);end();ok(d)};sc.onerror=()=>{clearTimeout(t);end();ko(new Error('jsonp'))};sc.src=u+'&cb='+n;document.head.appendChild(sc)})}
 async function load(){
   if(!API){$('#status').textContent='Aplicația nu e încă legată de tabelul Google.';return}
   $('#status').textContent='Se încarcă…';
   try{
-    const r=await fetch(API+'?pin='+encodeURIComponent(st.pin)+'&date='+st.date);const j=await r.json();
+    const q=API+'?pin='+encodeURIComponent(st.pin)+'&date='+st.date;let j;try{const r=await fetch(q);j=await r.json()}catch(e1){j=await jsonp(q)}
     if(!j.ok){if(j.error==='pin'){ls.set('pin','');st.pin='';show(false);$('#pinMsg').textContent='Parolă greșită.';return}throw 0}
     st.rows=j.rows;st.loaded=true;$('#status').textContent='Actualizat la '+hhmm(Date.now())+'.';render();
   }catch{$('#status').textContent='Nu s-au putut încărca datele. Verifică internetul.'}
