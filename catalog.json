@@ -576,13 +576,6 @@
   },
   {
    "cat": "De sortat",
-   "id": "m031",
-   "name": "Ferrero Rocher 375g",
-   "sup": "Metro / مترو",
-   "unit": "buc"
-  },
-  {
-   "cat": "De sortat",
    "id": "m032",
    "name": "Nutella 3kg",
    "sup": "Metro / مترو",
@@ -923,6 +916,216 @@
    "name": "Stea decor hârtie roșie",
    "sup": "Metro / مترو",
    "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "l000",
+   "name": "Smântână 12% 1kg",
+   "sup": "Lidl",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "l001",
+   "name": "Mascarpone",
+   "sup": "Lidl",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "l002",
+   "name": "Mix salată Bacio 160g",
+   "sup": "Lidl",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "l003",
+   "name": "Sprite",
+   "sup": "Lidl",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "l004",
+   "name": "Pișcoturi",
+   "sup": "Lidl",
+   "unit": "pachet"
+  },
+  {
+   "cat": "De sortat",
+   "id": "l005",
+   "name": "Cartofi prăjiți congelați",
+   "sup": "Lidl",
+   "unit": "pachet"
+  },
+  {
+   "cat": "De sortat",
+   "id": "l006",
+   "name": "Cartofi wedges",
+   "sup": "Lidl",
+   "unit": "pachet"
+  },
+  {
+   "cat": "De sortat",
+   "id": "l007",
+   "name": "Apă plată",
+   "sup": "Lidl",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "l008",
+   "name": "Banane",
+   "sup": "Lidl",
+   "unit": "kg"
+  },
+  {
+   "cat": "De sortat",
+   "id": "l009",
+   "name": "Borș 1L",
+   "sup": "Lidl",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "l010",
+   "name": "Brânză de vaci",
+   "sup": "Lidl",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "l011",
+   "name": "Castraveți cornișon",
+   "sup": "Lidl",
+   "unit": "kg"
+  },
+  {
+   "cat": "De sortat",
+   "id": "l012",
+   "name": "Ceapă verde",
+   "sup": "Lidl",
+   "unit": "legătură"
+  },
+  {
+   "cat": "De sortat",
+   "id": "l013",
+   "name": "Ciocolată caldă plicuri",
+   "sup": "Lidl",
+   "unit": "pachet"
+  },
+  {
+   "cat": "De sortat",
+   "id": "l014",
+   "name": "Cuburi de gheață",
+   "sup": "Lidl",
+   "unit": "pachet"
+  },
+  {
+   "cat": "De sortat",
+   "id": "l015",
+   "name": "Dovlecei",
+   "sup": "Lidl",
+   "unit": "kg"
+  },
+  {
+   "cat": "De sortat",
+   "id": "l016",
+   "name": "Fasole verde tăiată",
+   "sup": "Lidl",
+   "unit": "pachet"
+  },
+  {
+   "cat": "De sortat",
+   "id": "l017",
+   "name": "Frișcă la tub",
+   "sup": "Lidl",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "l018",
+   "name": "Ardei iuți în oțet",
+   "sup": "Lidl",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "l019",
+   "name": "Mărar",
+   "sup": "Lidl",
+   "unit": "legătură"
+  },
+  {
+   "cat": "De sortat",
+   "id": "l020",
+   "name": "Mere Golden",
+   "sup": "Lidl",
+   "unit": "pachet"
+  },
+  {
+   "cat": "De sortat",
+   "id": "l021",
+   "name": "Păstârnac 500g",
+   "sup": "Lidl",
+   "unit": "pachet"
+  },
+  {
+   "cat": "De sortat",
+   "id": "l022",
+   "name": "Prosecco",
+   "sup": "Lidl",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "l023",
+   "name": "Salată Iceberg",
+   "sup": "Lidl",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "l024",
+   "name": "Sare de mare",
+   "sup": "Lidl",
+   "unit": "pachet"
+  },
+  {
+   "cat": "De sortat",
+   "id": "l025",
+   "name": "Apă tonică Schweppes",
+   "sup": "Lidl",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "l026",
+   "name": "Telemea în saramură",
+   "sup": "Lidl",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "l027",
+   "name": "Țelină",
+   "sup": "Lidl",
+   "unit": "kg"
+  },
+  {
+   "cat": "De sortat",
+   "id": "l028",
+   "name": "Verdețuri aromatice tăiate",
+   "sup": "Lidl",
+   "unit": "pachet"
+  },
+  {
+   "cat": "De sortat",
+   "id": "l029",
+   "name": "Ardei roșu Palermo",
+   "sup": "Lidl",
+   "unit": "pachet"
   }
  ]
 }
