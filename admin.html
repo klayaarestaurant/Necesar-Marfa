@@ -82,6 +82,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 td.tot{font-weight:700}
 .olist .o{border-top:1px solid var(--line);padding:12px 0}
 .olist .o:first-child{border-top:0}
+.olist .meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.olist .del{border:1px solid var(--line);background:transparent;color:#b3261e;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.olist .del.sure{background:#b3261e;color:#fff;border-color:#b3261e}
 .o .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .o ul{margin:6px 0;padding-left:18px}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--steel)}
@@ -189,7 +192,7 @@ const locsShown=()=>st.aloc==='Toate'?LOCS:[st.aloc];
 function orders(){
   const m=new Map();
   for(const r of st.rows){if(st.aloc!=='Toate'&&r.loc!==st.aloc)continue;
-    if(!m.has(r.id))m.set(r.id,{id:r.id,at:r.at,loc:r.loc,cook:r.cook,note:r.note,items:[]});m.get(r.id).items.push(r)}
+    const id=String(r.id).replace(/-\d+$/,'');if(!m.has(id))m.set(id,{id,at:r.at,loc:r.loc,cook:r.cook,note:r.note,items:[]});m.get(id).items.push(r)}
   return[...m.values()].sort((a,b)=>b.at-a.at);
 }
 function aggregate(){
@@ -211,11 +214,17 @@ function render(){
   $('#agrp').innerHTML=chipRow([['sup','Furnizor'],['cat','Categorie']],st.grp);
   if(!st.loaded){$('#groups').innerHTML='<div class="empty">Se încarcă…</div>';$('#figs').innerHTML='';$('#alist').innerHTML='';return}
   const os=orders(),out=aggregate(),Ls=locsShown();
-  $('#figs').innerHTML=[[os.length,'necesare pentru '+roDate(st.date)],...LOCS.map(L=>[new Set(st.rows.filter(r=>r.loc===L).map(r=>r.id)).size,'din '+L]),[out.reduce((s,g)=>s+g.rows.length,0),'produse distincte']].map(([n,l])=>`<div class="fig1"><b>${n}</b><span>${esc(l)}</span></div>`).join('');
+  $('#figs').innerHTML=[[os.length,'necesare pentru '+roDate(st.date)],...LOCS.map(L=>[new Set(st.rows.filter(r=>r.loc===L).map(r=>String(r.id).replace(/-\d+$/,''))).size,'din '+L]),[out.reduce((s,g)=>s+g.rows.length,0),'produse distincte']].map(([n,l])=>`<div class="fig1"><b>${n}</b><span>${esc(l)}</span></div>`).join('');
   $('#groups').innerHTML=out.length?out.map((gr,gi)=>`<div class="ticket perf"><div class="thead"><h3>${esc(gr.g)}</h3><button type="button" data-copy="${gi}">Copiază</button></div><table class="stack"><thead><tr><th>Produs</th>${Ls.map(L=>`<th class="n">${esc(L)}</th>`).join('')}${Ls.length>1?'<th class="n">Total</th>':''}</tr></thead><tbody>${gr.rows.map(r=>`<tr><td>${esc(r.name)}</td>${Ls.map(L=>`<td class="n">${r.by[L]?fmtQ(r.by[L])+' '+esc(r.unit):''}</td>`).join('')}${Ls.length>1?`<td class="n tot">${fmtQ(r.tot)} ${esc(r.unit)}</td>`:''}</tr>`).join('')}</tbody></table></div>`).join(''):'<div class="empty ticket">Niciun necesar pentru '+esc(roDate(st.date))+'.</div>';
   $('#groups').onclick=e=>{const b=e.target.closest('button[data-copy]');if(b)copy(groupText(out[+b.dataset.copy]))};
   $('#copyAll').onclick=()=>{if(!out.length){toast('Nu există necesare.');return}copy(out.map(groupText).join('\n\n— — —\n\n'))};
-  $('#alist').innerHTML=os.length?os.map(o=>`<div class="o"><div class="meta"><div><b>${esc(o.cook)}</b> · ${esc(o.loc)} · <span class="muted">${o.at?hhmm(o.at):''}</span></div></div>${o.note?`<div class="note">${esc(o.note)}</div>`:''}<ul>${o.items.map(i=>`<li>${esc(i.name)}: <b>${fmtQ(i.qty)} ${esc(i.unit)}</b></li>`).join('')}</ul></div>`).join(''):'<div class="empty">Nimic de afișat.</div>';
+  $('#alist').onclick=async e=>{const b=e.target.closest('button[data-del]');if(!b||b.disabled)return;
+    if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Sigur? Apasă din nou';setTimeout(()=>{if(!b.disabled){b.classList.remove('sure');b.textContent='Șterge'}},4000);return}
+    b.disabled=true;b.textContent='Se șterge…';
+    try{const q=API+'?pin='+encodeURIComponent(st.pin)+'&del='+encodeURIComponent(b.dataset.del);let j;try{const r=await fetch(q,{credentials:'omit',cache:'no-store'});j=await r.json()}catch(e1){j=await jsonp(q)}
+      if(!j||!j.ok)throw new Error(j&&j.error||'eroare');toast('Necesar șters ('+(j.deleted||0)+' rânduri).');load()}
+    catch(err){b.disabled=false;b.classList.remove('sure');b.textContent='Șterge';toast(String(err.message)==='pin'?'Parolă greșită.':'Nu s-a putut șterge. Încearcă din nou.')}};
+  $('#alist').innerHTML=os.length?os.map(o=>`<div class="o"><div class="meta"><div><b>${esc(o.cook)}</b> · ${esc(o.loc)} · <span class="muted">${o.at?hhmm(o.at):''}</span></div><button type="button" class="del" data-del="${esc(o.id)}">Șterge</button></div>${o.note?`<div class="note">${esc(o.note)}</div>`:''}<ul>${o.items.map(i=>`<li>${esc(i.name)}: <b>${fmtQ(i.qty)} ${esc(i.unit)}</b></li>`).join('')}</ul></div>`).join(''):'<div class="empty">Nimic de afișat.</div>';
 }
 show(!!st.pin);render();if(st.pin)load();
 }
