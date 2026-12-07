@@ -1,0 +1,263 @@
+{
+ "items": [
+  {
+   "id": "s01",
+   "name": "Roșii",
+   "unit": "kg",
+   "cat": "Legume",
+   "sup": ""
+  },
+  {
+   "id": "s02",
+   "name": "Castraveți",
+   "unit": "kg",
+   "cat": "Legume",
+   "sup": ""
+  },
+  {
+   "id": "s03",
+   "name": "Ardei gras",
+   "unit": "kg",
+   "cat": "Legume",
+   "sup": ""
+  },
+  {
+   "id": "s04",
+   "name": "Ceapă",
+   "unit": "kg",
+   "cat": "Legume",
+   "sup": ""
+  },
+  {
+   "id": "s05",
+   "name": "Usturoi",
+   "unit": "kg",
+   "cat": "Legume",
+   "sup": ""
+  },
+  {
+   "id": "s06",
+   "name": "Cartofi",
+   "unit": "kg",
+   "cat": "Legume",
+   "sup": ""
+  },
+  {
+   "id": "s07",
+   "name": "Morcovi",
+   "unit": "kg",
+   "cat": "Legume",
+   "sup": ""
+  },
+  {
+   "id": "s08",
+   "name": "Varză",
+   "unit": "buc",
+   "cat": "Legume",
+   "sup": ""
+  },
+  {
+   "id": "s09",
+   "name": "Salată verde",
+   "unit": "buc",
+   "cat": "Legume",
+   "sup": ""
+  },
+  {
+   "id": "s10",
+   "name": "Pătrunjel",
+   "unit": "legătură",
+   "cat": "Legume",
+   "sup": ""
+  },
+  {
+   "id": "s11",
+   "name": "Mărar",
+   "unit": "legătură",
+   "cat": "Legume",
+   "sup": ""
+  },
+  {
+   "id": "s12",
+   "name": "Ciuperci",
+   "unit": "kg",
+   "cat": "Legume",
+   "sup": ""
+  },
+  {
+   "id": "s13",
+   "name": "Lămâi",
+   "unit": "kg",
+   "cat": "Legume",
+   "sup": ""
+  },
+  {
+   "id": "s14",
+   "name": "Piept de pui",
+   "unit": "kg",
+   "cat": "Carne",
+   "sup": ""
+  },
+  {
+   "id": "s15",
+   "name": "Pulpe de pui",
+   "unit": "kg",
+   "cat": "Carne",
+   "sup": ""
+  },
+  {
+   "id": "s16",
+   "name": "Ceafă de porc",
+   "unit": "kg",
+   "cat": "Carne",
+   "sup": ""
+  },
+  {
+   "id": "s17",
+   "name": "Carne tocată mixtă",
+   "unit": "kg",
+   "cat": "Carne",
+   "sup": ""
+  },
+  {
+   "id": "s18",
+   "name": "Mici",
+   "unit": "buc",
+   "cat": "Carne",
+   "sup": ""
+  },
+  {
+   "id": "s19",
+   "name": "Lapte",
+   "unit": "l",
+   "cat": "Lactate",
+   "sup": ""
+  },
+  {
+   "id": "s20",
+   "name": "Smântână",
+   "unit": "kg",
+   "cat": "Lactate",
+   "sup": ""
+  },
+  {
+   "id": "s21",
+   "name": "Brânză telemea",
+   "unit": "kg",
+   "cat": "Lactate",
+   "sup": ""
+  },
+  {
+   "id": "s22",
+   "name": "Cașcaval",
+   "unit": "kg",
+   "cat": "Lactate",
+   "sup": ""
+  },
+  {
+   "id": "s23",
+   "name": "Unt",
+   "unit": "kg",
+   "cat": "Lactate",
+   "sup": ""
+  },
+  {
+   "id": "s24",
+   "name": "Ouă",
+   "unit": "buc",
+   "cat": "Lactate",
+   "sup": ""
+  },
+  {
+   "id": "s25",
+   "name": "Ulei floarea-soarelui",
+   "unit": "l",
+   "cat": "Băcănie",
+   "sup": ""
+  },
+  {
+   "id": "s26",
+   "name": "Făină",
+   "unit": "kg",
+   "cat": "Băcănie",
+   "sup": ""
+  },
+  {
+   "id": "s27",
+   "name": "Zahăr",
+   "unit": "kg",
+   "cat": "Băcănie",
+   "sup": ""
+  },
+  {
+   "id": "s28",
+   "name": "Sare",
+   "unit": "kg",
+   "cat": "Băcănie",
+   "sup": ""
+  },
+  {
+   "id": "s29",
+   "name": "Orez",
+   "unit": "kg",
+   "cat": "Băcănie",
+   "sup": ""
+  },
+  {
+   "id": "s30",
+   "name": "Paste",
+   "unit": "kg",
+   "cat": "Băcănie",
+   "sup": ""
+  },
+  {
+   "id": "s31",
+   "name": "Bulion",
+   "unit": "buc",
+   "cat": "Băcănie",
+   "sup": ""
+  },
+  {
+   "id": "s32",
+   "name": "Piper măcinat",
+   "unit": "pachet",
+   "cat": "Băcănie",
+   "sup": ""
+  },
+  {
+   "id": "s33",
+   "name": "Pâine",
+   "unit": "buc",
+   "cat": "Panificație",
+   "sup": ""
+  },
+  {
+   "id": "s34",
+   "name": "Chifle",
+   "unit": "buc",
+   "cat": "Panificație",
+   "sup": ""
+  },
+  {
+   "id": "s35",
+   "name": "Detergent vase",
+   "unit": "l",
+   "cat": "Curățenie",
+   "sup": ""
+  },
+  {
+   "id": "s36",
+   "name": "Saci menajeri",
+   "unit": "pachet",
+   "cat": "Curățenie",
+   "sup": ""
+  },
+  {
+   "id": "s37",
+   "name": "Prosoape hârtie",
+   "unit": "bax",
+   "cat": "Curățenie",
+   "sup": ""
+  }
+ ]
+}
