@@ -212,6 +212,8 @@ function orderItems(){
   return out;
 }
 function jsonp(u){return new Promise((ok,ko)=>{const n='cb'+Date.now()+Math.floor(Math.random()*1e4),sc=document.createElement('script');const end=()=>{delete window[n];sc.remove()};const t=setTimeout(()=>{end();ko(new Error('timeout'))},25000);window[n]=d=>{clearTimeout(t);end();ok(d)};sc.onerror=()=>{clearTimeout(t);end();ko(new Error('conexiune'))};sc.src=u+'&cb='+n;document.head.appendChild(sc)})}
+async function call(u){let e1='';try{const r=await fetch(u,{credentials:'omit',cache:'no-store'});const t=await r.text();try{return JSON.parse(t)}catch(_){e1='HTTP '+r.status}}catch(e){e1=e&&e.message||'fetch'}
+  try{return await jsonp(u)}catch(e){throw new Error('conexiune; '+e1)}}
 let sending=false;
 $('#sendDirect').addEventListener('click',async()=>{
   if(!(count()&&st.loc&&st.cook)){toast(why());return}
@@ -223,7 +225,7 @@ $('#sendDirect').addEventListener('click',async()=>{
     const url=(o)=>API+'?d='+encodeURIComponent(JSON.stringify(o));
     for(const it of items){cur.push(it);if(url(Object.assign({},body,{items:cur})).length>6000&&cur.length>1){cur.pop();parts.push(cur);cur=[it]}}
     parts.push(cur);
-    for(let k=0;k<parts.length;k++){const o=Object.assign({},body,{id:k?id+'-'+(k+1):id,items:parts[k]});const j=await jsonp(url(o));if(!j||!j.ok)throw new Error(j&&j.error||'eroare')}
+    for(let k=0;k<parts.length;k++){const o=Object.assign({},body,{id:k?id+'-'+(k+1):id,items:parts[k]});const j=await call(url(o));if(!j||!j.ok)throw new Error(j&&j.error||'eroare')}
     st.cart={};st.extra=[];st.note='';$('#onote').value='';save();renderProducts();renderExtra();
     $('#done').hidden=false;$('#doneTxt').textContent='Necesarul pentru '+dayName(st.date)+' '+roDate(st.date)+' a fost trimis. Mulțumim!';
     $('#done').scrollIntoView({block:'center'});
