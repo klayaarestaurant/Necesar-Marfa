@@ -1,263 +1,291 @@
 {
  "items": [
   {
+   "cat": "Legume",
    "id": "s01",
    "name": "Roșii",
-   "unit": "kg",
-   "cat": "Legume",
-   "sup": ""
+   "sup": "",
+   "unit": "kg"
   },
   {
+   "cat": "Legume",
    "id": "s02",
    "name": "Castraveți",
-   "unit": "kg",
-   "cat": "Legume",
-   "sup": ""
+   "sup": "",
+   "unit": "kg"
   },
   {
+   "cat": "Legume",
    "id": "s03",
-   "name": "Ardei gras",
-   "unit": "kg",
-   "cat": "Legume",
-   "sup": ""
+   "name": "Ardei Iute",
+   "sup": "",
+   "unit": "kg"
   },
   {
+   "cat": "Legume",
    "id": "s04",
    "name": "Ceapă",
-   "unit": "kg",
-   "cat": "Legume",
-   "sup": ""
+   "sup": "",
+   "unit": "kg"
   },
   {
+   "cat": "Legume",
    "id": "s05",
-   "name": "Usturoi",
-   "unit": "kg",
-   "cat": "Legume",
-   "sup": ""
+   "name": "Usturoi / ثوم",
+   "sup": "",
+   "unit": "kg"
   },
   {
+   "cat": "Legume",
    "id": "s06",
-   "name": "Cartofi",
-   "unit": "kg",
-   "cat": "Legume",
-   "sup": ""
+   "name": "Cartofi Agria",
+   "sup": "",
+   "unit": "kg"
   },
   {
+   "cat": "Legume",
    "id": "s07",
    "name": "Morcovi",
-   "unit": "kg",
-   "cat": "Legume",
-   "sup": ""
+   "sup": "",
+   "unit": "kg"
   },
   {
+   "cat": "Legume",
    "id": "s08",
    "name": "Varză",
-   "unit": "buc",
-   "cat": "Legume",
-   "sup": ""
+   "sup": "",
+   "unit": "buc"
   },
   {
+   "cat": "Legume",
    "id": "s09",
    "name": "Salată verde",
-   "unit": "buc",
-   "cat": "Legume",
-   "sup": ""
+   "sup": "",
+   "unit": "buc"
   },
   {
+   "cat": "Legume",
    "id": "s10",
    "name": "Pătrunjel",
-   "unit": "legătură",
-   "cat": "Legume",
-   "sup": ""
+   "sup": "",
+   "unit": "legătură"
   },
   {
+   "cat": "Legume",
    "id": "s11",
    "name": "Mărar",
-   "unit": "legătură",
-   "cat": "Legume",
-   "sup": ""
+   "sup": "",
+   "unit": "legătură"
   },
   {
+   "cat": "Legume",
    "id": "s12",
    "name": "Ciuperci",
-   "unit": "kg",
-   "cat": "Legume",
-   "sup": ""
+   "sup": "",
+   "unit": "kg"
   },
   {
+   "cat": "Legume",
    "id": "s13",
    "name": "Lămâi",
-   "unit": "kg",
-   "cat": "Legume",
-   "sup": ""
+   "sup": "",
+   "unit": "kg"
   },
   {
+   "cat": "Carne",
    "id": "s14",
    "name": "Piept de pui",
-   "unit": "kg",
-   "cat": "Carne",
-   "sup": ""
+   "sup": "Metro",
+   "unit": "kg"
   },
   {
+   "cat": "Carne",
    "id": "s15",
    "name": "Pulpe de pui",
-   "unit": "kg",
-   "cat": "Carne",
-   "sup": ""
+   "sup": "",
+   "unit": "kg"
   },
   {
+   "cat": "Carne",
    "id": "s16",
    "name": "Ceafă de porc",
-   "unit": "kg",
-   "cat": "Carne",
-   "sup": ""
+   "sup": "",
+   "unit": "kg"
   },
   {
+   "cat": "Carne",
    "id": "s17",
    "name": "Carne tocată mixtă",
-   "unit": "kg",
-   "cat": "Carne",
-   "sup": ""
+   "sup": "",
+   "unit": "kg"
   },
   {
+   "cat": "Carne",
    "id": "s18",
    "name": "Mici",
-   "unit": "buc",
-   "cat": "Carne",
-   "sup": ""
+   "sup": "",
+   "unit": "buc"
   },
   {
+   "cat": "Lactate",
    "id": "s19",
    "name": "Lapte",
-   "unit": "l",
-   "cat": "Lactate",
-   "sup": ""
+   "sup": "Metro",
+   "unit": "l"
   },
   {
+   "cat": "Lactate",
    "id": "s20",
    "name": "Smântână",
-   "unit": "kg",
-   "cat": "Lactate",
-   "sup": ""
+   "sup": "Metro",
+   "unit": "kg"
   },
   {
+   "cat": "Lactate",
    "id": "s21",
-   "name": "Brânză telemea",
-   "unit": "kg",
-   "cat": "Lactate",
-   "sup": ""
+   "name": "Feta",
+   "sup": "Metro",
+   "unit": "kg"
   },
   {
+   "cat": "Lactate",
    "id": "s22",
    "name": "Cașcaval",
-   "unit": "kg",
-   "cat": "Lactate",
-   "sup": ""
+   "sup": "",
+   "unit": "buc"
   },
   {
+   "cat": "Lactate",
    "id": "s23",
    "name": "Unt",
-   "unit": "kg",
-   "cat": "Lactate",
-   "sup": ""
+   "sup": "Metro",
+   "unit": "kg"
   },
   {
+   "cat": "Lactate",
    "id": "s24",
    "name": "Ouă",
-   "unit": "buc",
-   "cat": "Lactate",
-   "sup": ""
+   "sup": "Metro",
+   "unit": "buc"
   },
   {
+   "cat": "Băcănie",
    "id": "s25",
    "name": "Ulei floarea-soarelui",
-   "unit": "l",
-   "cat": "Băcănie",
-   "sup": ""
+   "sup": "Metro",
+   "unit": "l"
   },
   {
+   "cat": "Băcănie",
    "id": "s26",
    "name": "Făină",
-   "unit": "kg",
-   "cat": "Băcănie",
-   "sup": ""
+   "sup": "Metro",
+   "unit": "kg"
   },
   {
+   "cat": "Băcănie",
    "id": "s27",
    "name": "Zahăr",
-   "unit": "kg",
-   "cat": "Băcănie",
-   "sup": ""
+   "sup": "",
+   "unit": "kg"
   },
   {
+   "cat": "Băcănie",
    "id": "s28",
    "name": "Sare",
-   "unit": "kg",
-   "cat": "Băcănie",
-   "sup": ""
+   "sup": "",
+   "unit": "kg"
   },
   {
+   "cat": "Băcănie",
    "id": "s29",
    "name": "Orez",
-   "unit": "kg",
-   "cat": "Băcănie",
-   "sup": ""
+   "sup": "Nizar",
+   "unit": "kg"
   },
   {
+   "cat": "Băcănie",
    "id": "s30",
    "name": "Paste",
-   "unit": "kg",
-   "cat": "Băcănie",
-   "sup": ""
+   "sup": "",
+   "unit": "kg"
   },
   {
+   "cat": "Băcănie",
    "id": "s31",
    "name": "Bulion",
-   "unit": "buc",
-   "cat": "Băcănie",
-   "sup": ""
+   "sup": "Metro",
+   "unit": "buc"
   },
   {
+   "cat": "Băcănie",
    "id": "s32",
    "name": "Piper măcinat",
-   "unit": "pachet",
-   "cat": "Băcănie",
-   "sup": ""
+   "sup": "Metro",
+   "unit": "pachet"
   },
   {
+   "cat": "Panificație",
    "id": "s33",
    "name": "Pâine",
-   "unit": "buc",
-   "cat": "Panificație",
-   "sup": ""
+   "sup": "",
+   "unit": "buc"
   },
   {
+   "cat": "Panificație",
    "id": "s34",
    "name": "Chifle",
-   "unit": "buc",
-   "cat": "Panificație",
-   "sup": ""
+   "sup": "",
+   "unit": "buc"
   },
   {
+   "cat": "Curățenie",
    "id": "s35",
    "name": "Detergent vase",
-   "unit": "l",
-   "cat": "Curățenie",
-   "sup": ""
+   "sup": "",
+   "unit": "l"
   },
   {
+   "cat": "Curățenie",
    "id": "s36",
    "name": "Saci menajeri",
-   "unit": "pachet",
-   "cat": "Curățenie",
-   "sup": ""
+   "sup": "",
+   "unit": "pachet"
   },
   {
+   "cat": "Curățenie",
    "id": "s37",
    "name": "Prosoape hârtie",
-   "unit": "bax",
-   "cat": "Curățenie",
-   "sup": ""
+   "sup": "",
+   "unit": "bax"
+  },
+  {
+   "cat": "Carne",
+   "id": "pmxdbzngre15y",
+   "name": "Mafroume",
+   "sup": "Azzam",
+   "unit": "kg"
+  },
+  {
+   "cat": "",
+   "id": "pmxdc2ks4p9sx",
+   "name": "Sos Demi Glace",
+   "sup": "Metro",
+   "unit": "buc"
+  },
+  {
+   "cat": "",
+   "id": "pmxdc3trmyaum",
+   "name": "Burta / بورطة",
+   "sup": "Selgros",
+   "unit": "bax"
+  },
+  {
+   "cat": "",
+   "id": "pmxdc46o49jgz",
+   "name": "Mozzarella / موزاريلا",
+   "sup": "Selgros",
+   "unit": "bax"
   }
  ]
 }
