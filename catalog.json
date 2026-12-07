@@ -3,7 +3,7 @@
   {
    "cat": "Legume",
    "id": "s01",
-   "name": "Roșii",
+   "name": "Roșii /",
    "sup": "",
    "unit": "kg"
   },
@@ -32,7 +32,7 @@
    "cat": "Legume",
    "id": "s05",
    "name": "Usturoi / ثوم",
-   "sup": "",
+   "sup": "Metro / مترو",
    "unit": "kg"
   },
   {
@@ -59,15 +59,15 @@
   {
    "cat": "Legume",
    "id": "s09",
-   "name": "Salată verde",
-   "sup": "",
+   "name": "Salată Mix / سلطة ميكس",
+   "sup": "Metro / مترو",
    "unit": "buc"
   },
   {
    "cat": "Legume",
    "id": "s10",
-   "name": "Pătrunjel",
-   "sup": "",
+   "name": "Pătrunjel / بقدونس",
+   "sup": "Metro / مترو",
    "unit": "legătură"
   },
   {
@@ -94,21 +94,21 @@
   {
    "cat": "Carne",
    "id": "s14",
-   "name": "Piept de pui",
-   "sup": "Metro",
-   "unit": "kg"
+   "name": "Piept de pui / صدور دجاج",
+   "sup": "Metro / مترو",
+   "unit": "bax"
   },
   {
    "cat": "Carne",
    "id": "s15",
-   "name": "Pulpe de pui",
-   "sup": "",
+   "name": "كفتة",
+   "sup": "Azzam / عزام",
    "unit": "kg"
   },
   {
    "cat": "Carne",
    "id": "s16",
-   "name": "Ceafă de porc",
+   "name": "Ceafă de porc / اتشفا",
    "sup": "",
    "unit": "kg"
   },
@@ -123,28 +123,28 @@
    "cat": "Carne",
    "id": "s18",
    "name": "Mici",
-   "sup": "",
+   "sup": "Oltenita / ألتنيتسا",
    "unit": "buc"
   },
   {
    "cat": "Lactate",
    "id": "s19",
    "name": "Lapte",
-   "sup": "Metro",
+   "sup": "Metro / مترو",
    "unit": "l"
   },
   {
    "cat": "Lactate",
    "id": "s20",
    "name": "Smântână",
-   "sup": "Metro",
+   "sup": "Metro / مترو",
    "unit": "kg"
   },
   {
    "cat": "Lactate",
    "id": "s21",
    "name": "Feta",
-   "sup": "Metro",
+   "sup": "Metro / مترو",
    "unit": "kg"
   },
   {
@@ -158,84 +158,84 @@
    "cat": "Lactate",
    "id": "s23",
    "name": "Unt",
-   "sup": "Metro",
+   "sup": "Metro / مترو",
    "unit": "kg"
   },
   {
    "cat": "Lactate",
    "id": "s24",
    "name": "Ouă",
-   "sup": "Metro",
+   "sup": "Metro / مترو",
    "unit": "buc"
   },
   {
    "cat": "Băcănie",
    "id": "s25",
-   "name": "Ulei floarea-soarelui",
-   "sup": "Metro",
+   "name": "Ulei fs / زيت",
+   "sup": "Metro / مترو",
    "unit": "l"
   },
   {
    "cat": "Băcănie",
    "id": "s26",
-   "name": "Făină",
-   "sup": "Metro",
-   "unit": "kg"
+   "name": "Făină / طحين",
+   "sup": "Metro / مترو",
+   "unit": "pachet"
   },
   {
    "cat": "Băcănie",
    "id": "s27",
-   "name": "Zahăr",
+   "name": "Zahăr / سكر",
    "sup": "",
    "unit": "kg"
   },
   {
    "cat": "Băcănie",
    "id": "s28",
-   "name": "Sare",
+   "name": "Sare / ملح",
    "sup": "",
    "unit": "kg"
   },
   {
    "cat": "Băcănie",
    "id": "s29",
-   "name": "Orez",
-   "sup": "Nizar",
+   "name": "Orez / أرز",
+   "sup": "Nizar / نزار",
    "unit": "kg"
   },
   {
    "cat": "Băcănie",
    "id": "s30",
-   "name": "Paste",
+   "name": "Paste / باستا",
    "sup": "",
-   "unit": "kg"
+   "unit": "pachet"
   },
   {
    "cat": "Băcănie",
    "id": "s31",
-   "name": "Bulion",
-   "sup": "Metro",
-   "unit": "buc"
+   "name": "Bulion (Rosii intregi) / صلصة",
+   "sup": "Metro / مترو",
+   "unit": "cutie"
   },
   {
    "cat": "Băcănie",
    "id": "s32",
-   "name": "Piper măcinat",
-   "sup": "Metro",
+   "name": "Piper negru măcinat / بهار اسود ناعم",
+   "sup": "Metro / مترو",
    "unit": "pachet"
   },
   {
-   "cat": "Panificație",
+   "cat": "",
    "id": "s33",
-   "name": "Pâine",
+   "name": "Ciorba burta / شوربة بورطة",
    "sup": "",
-   "unit": "buc"
+   "unit": "cutie"
   },
   {
    "cat": "Panificație",
    "id": "s34",
    "name": "Chifle",
-   "sup": "",
+   "sup": "Oltenita / ألتنيتسا",
    "unit": "buc"
   },
   {
@@ -262,30 +262,37 @@
   {
    "cat": "Carne",
    "id": "pmxdbzngre15y",
-   "name": "Mafroume",
-   "sup": "Azzam",
+   "name": "مفرومة",
+   "sup": "Azzam / عزام",
    "unit": "kg"
   },
   {
    "cat": "",
    "id": "pmxdc2ks4p9sx",
-   "name": "Sos Demi Glace",
-   "sup": "Metro",
+   "name": "Sos Demi Glace / دمي جلاس",
+   "sup": "Metro / مترو",
    "unit": "buc"
   },
   {
    "cat": "",
    "id": "pmxdc3trmyaum",
    "name": "Burta / بورطة",
-   "sup": "Selgros",
+   "sup": "Selgros / سلجروس",
    "unit": "bax"
   },
   {
    "cat": "",
    "id": "pmxdc46o49jgz",
    "name": "Mozzarella / موزاريلا",
-   "sup": "Selgros",
+   "sup": "Selgros / سلجروس",
    "unit": "bax"
+  },
+  {
+   "cat": "",
+   "id": "pmxde9hblibhj",
+   "name": "Ulei friteuza / زيت للتغيير",
+   "sup": "Metro / مترو",
+   "unit": "buc"
   }
  ]
 }
