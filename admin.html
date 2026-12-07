@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#c8371f">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Necesar">
+<title>Centralizator necesar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+
+/*
+VOICE: practic, de bucătărie, fără floricele; un instrument folosit cu mâinile ocupate.
+IDEA: bonul de comandă prins pe șina din bucătărie: fiecare necesar e un bon, centralizatorul e șina.
+PICTURE: formularul însuși, sus, cu lista de produse și stepper mare; în centralizator bonurile pe furnizor.
+COLOUR and TYPE: hârtie albă, cerneală cărbune, roșu-roșie ca accent unic, oțel ca suport; Archivo + Inter.
+LAYOUT: o coloană calmă pe telefon, bară de trimitere fixă jos; centralizator pe grilă de bonuri peste 900px.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f3f0,#15171a);--card:light-dark(#ffffff,#1e2125);--ink:light-dark(#1b1d21,#eceae6);
+--mute:light-dark(#62666d,#a3a7ad);--line:light-dark(#dcdad5,#33373d);--steel:light-dark(#e7e8ea,#2a2e34);
+--acc:light-dark(#c8371f,#ff6a4d);--accInk:#fff;--ok:light-dark(#1f7a46,#5fd18f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,6vw,40px);font-weight:800}
+h2{font-size:22px;font-weight:700}h3{font-size:17px;font-weight:700}
+header{background:var(--ink);color:var(--bg);padding:18px max(4vw,16px) 0}
+header p{margin:4px 0 14px;color:color-mix(in srgb,var(--bg) 70%,transparent);font-size:14px}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:inherit;text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:600;font-size:15px;opacity:.75}
+nav a.on{background:var(--bg);color:var(--ink);opacity:1}
+main{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 120px}
+section[hidden]{display:none}
+.ticket{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:0 1px 0 var(--line)}
+.ticket.perf{border-top:3px dashed var(--line)}
+label{display:block;font-size:14px;font-weight:600;margin:0 0 6px;color:var(--mute)}
+input,select,textarea,button{font:inherit;font-size:16px;color:inherit}
+input,select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+textarea{min-height:70px;resize:vertical}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 60%,transparent);outline-offset:2px}
+button{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:600}
+button.pri{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+button.ghost{background:transparent;border-color:transparent;color:var(--mute)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1 1 160px}
+.seg{display:flex;gap:8px}.seg button{flex:1;min-height:52px;font-size:17px}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 8px}
+.chips button{flex:none;min-height:38px;border-radius:99px;padding:6px 14px;font-size:14px}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.plist li:last-child{border-bottom:0}
+.plist .nm{flex:1}.plist .nm small{display:block;color:var(--mute);font-size:13px}
+.plist li.has .nm b{color:var(--acc)}
+.step{display:flex;align-items:center;gap:4px;flex:none}
+.step button{width:44px;padding:0;font-size:22px;line-height:1}
+.step input{width:72px;text-align:right;font-variant-numeric:tabular-nums;padding:8px}
+.step span{width:58px;font-size:14px;color:var(--mute);white-space:nowrap}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;z-index:5}
+.bar .sum{flex:1;font-size:15px}.bar .sum b{font-size:20px;font-family:Archivo}
+.bar button{min-height:52px;padding:0 22px;font-size:17px}
+.muted{color:var(--mute);font-size:14px}
+.empty{padding:24px;text-align:center;color:var(--mute)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+.fig1{background:var(--steel);border-radius:12px;padding:12px 14px}
+.fig1 b{display:block;font:800 30px/1.1 Archivo,sans-serif}.fig1 span{font-size:13px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:16px;align-items:start}
+.grid .ticket{margin:0}
+.thead{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.tot{font-weight:700}
+.olist .o{border-top:1px solid var(--line);padding:12px 0}
+.olist .o:first-child{border-top:0}
+.o .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.o ul{margin:6px 0;padding-left:18px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--steel)}
+.tag.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.note{background:var(--steel);padding:6px 10px;border-radius:8px;font-size:14px;margin:6px 0}
+.datebar{display:flex;gap:8px;align-items:center}.datebar input{flex:1}.datebar button{flex:none;width:48px;padding:0}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:600;z-index:20;max-width:90vw;transition:opacity .2s}
+.toast[hidden]{display:block;opacity:0;pointer-events:none}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);width:min(560px,92vw);padding:16px}
+dialog textarea{min-height:260px;font-size:14px}
+.status{font-size:14px;padding:8px 12px;border-radius:10px;background:var(--steel);margin-bottom:12px}
+.status:empty{display:none}
+.pt td input,.pt td select{min-height:40px;font-size:15px;padding:6px 8px}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px}.stack td:empty{display:none}
+.bar button{padding:0 16px}}
+.chips{scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+@media(max-width:420px){.step{gap:3px}.step button{width:40px}.step input{width:54px;padding:8px 6px}.step span{width:auto;min-width:30px;font-size:13px}.plist li{gap:8px}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+
+a.pri{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;font-size:17px;font-weight:600;border-radius:10px;background:var(--acc);color:var(--accInk);text-decoration:none}
+a.pri[aria-disabled=true]{opacity:.5;pointer-events:none}
+.bar a.pri,.bar button{white-space:nowrap}@media(max-width:420px){.bar{gap:6px}.bar a.pri{padding:0 14px;font-size:16px}.bar .ghost{padding:0 6px}.bar .sum{font-size:13px}}
+button.pri.dim{opacity:.55}#done[hidden]{display:none!important}
+.prev{white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;background:var(--steel);padding:12px;border-radius:10px;margin:0}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <h1>Centralizator necesar</h1>
+  <p>Necesarele trimise de bucătari, adunate pe zi, furnizor și bucătărie.</p>
+</header>
+<main>
+<section id="login" class="ticket" hidden>
+  <label for="pin">Parola de administrator</label>
+  <div class="row"><div><input id="pin" type="password" inputmode="numeric" autocomplete="current-password"></div><div style="flex:0 0 auto"><button type="button" class="pri" id="pinGo">Intră</button></div></div>
+  <p class="muted" id="pinMsg"></p>
+</section>
+<section id="main" hidden>
+  <div class="ticket">
+    <div class="row">
+      <div><label for="adate">Data</label><div class="datebar"><button type="button" id="dPrev" aria-label="Ziua anterioară">‹</button><input id="adate" type="date"><button type="button" id="dNext" aria-label="Ziua următoare">›</button></div></div>
+      <div><label>Bucătăria</label><div class="chips" id="aloc"></div></div>
+      <div><label>Grupează după</label><div class="chips" id="agrp"></div></div>
+    </div>
+    <div class="row" style="margin-top:6px">
+      <button type="button" class="pri" id="copyAll">Copiază tot</button>
+      <button type="button" id="reload">Reîncarcă</button>
+      <button type="button" class="ghost" id="logout">Ieși</button>
+    </div>
+    <p class="muted" id="status" style="margin:8px 0 0"></p>
+  </div>
+  <div class="figs" id="figs"></div>
+  <div class="grid" id="groups"></div>
+  <div class="ticket" style="margin-top:16px"><div class="thead"><h2>Necesarele zilei, pe rând</h2></div><div class="olist" id="alist"></div></div>
+</section>
+</main>
+<div class="toast" id="toast" hidden></div>
+<dialog id="dlg"><h3>Text de copiat</h3><p class="muted">Selectează textul și copiază-l.</p><textarea id="dlgX" readonly></textarea><div class="row" style="margin-top:10px"><button type="button" id="dlgC">Închide</button></div></dialog>
+<script src="config.js"></script>
+<script>
+{
+const API=(window.NECESAR_API||'').trim();
+const LOCS=["Oltenița","București"],NOSUP="Fără furnizor",NOCAT="Altele";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const addDays=(s,n)=>{const[y,m,d]=s.split('-').map(Number);return iso(new Date(y,m-1,d+n))};
+const roDate=s=>{const[y,m,d]=String(s).split('-');return d+'.'+m+'.'+y};
+const DAYS=["duminică","luni","marți","miercuri","joi","vineri","sâmbătă"];
+const dayName=s=>{const[y,m,d]=s.split('-').map(Number);return DAYS[new Date(y,m-1,d).getDay()]};
+const fmtQ=n=>(Math.round(n*1000)/1000).toLocaleString('ro-RO');
+const hhmm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())};
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const ls={get(k,d){try{const v=localStorage.getItem('na_'+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('na_'+k,JSON.stringify(v))}catch{}}};
+const t=new Date();t.setDate(t.getDate()+1);
+const st={pin:ls.get('pin',''),date:iso(t),aloc:'Toate',grp:ls.get('grp','sup'),rows:[],loaded:false};
+let tt;function toast(m){const e=$('#toast');e.textContent=m;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2600)}
+async function copy(text){try{await navigator.clipboard.writeText(text);toast('Copiat.')}catch{$('#dlgX').value=text;$('#dlg').showModal();$('#dlgX').select()}}
+$('#dlgC').onclick=()=>$('#dlg').close();
+function show(logged){$('#login').hidden=logged;$('#main').hidden=!logged}
+async function load(){
+  if(!API){$('#status').textContent='Aplicația nu e încă legată de tabelul Google.';return}
+  $('#status').textContent='Se încarcă…';
+  try{
+    const r=await fetch(API+'?pin='+encodeURIComponent(st.pin)+'&date='+st.date);const j=await r.json();
+    if(!j.ok){if(j.error==='pin'){ls.set('pin','');st.pin='';show(false);$('#pinMsg').textContent='Parolă greșită.';return}throw 0}
+    st.rows=j.rows;st.loaded=true;$('#status').textContent='Actualizat la '+hhmm(Date.now())+'.';render();
+  }catch{$('#status').textContent='Nu s-au putut încărca datele. Verifică internetul.'}
+}
+$('#pinGo').onclick=()=>{st.pin=$('#pin').value.trim();if(!st.pin)return;ls.set('pin',st.pin);$('#pinMsg').textContent='';show(true);load()};
+$('#pin').onkeydown=e=>{if(e.key==='Enter')$('#pinGo').click()};
+$('#logout').onclick=()=>{ls.set('pin','');st.pin='';show(false)};
+function setDate(d){st.date=d;$('#adate').value=d;st.loaded=false;render();load()}
+$('#adate').onchange=e=>{if(e.target.value)setDate(e.target.value)};
+$('#dPrev').onclick=()=>setDate(addDays(st.date,-1));$('#dNext').onclick=()=>setDate(addDays(st.date,1));
+$('#reload').onclick=load;
+const chipRow=(opts,cur)=>opts.map(([v,l])=>`<button type="button" data-v="${esc(v)}" class="${v===cur?'on':''}">${esc(l)}</button>`).join('');
+$('#aloc').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.aloc=b.dataset.v;render()};
+$('#agrp').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.grp=b.dataset.v;ls.set('grp',st.grp);render()};
+const locsShown=()=>st.aloc==='Toate'?LOCS:[st.aloc];
+function orders(){
+  const m=new Map();
+  for(const r of st.rows){if(st.aloc!=='Toate'&&r.loc!==st.aloc)continue;
+    if(!m.has(r.id))m.set(r.id,{id:r.id,at:r.at,loc:r.loc,cook:r.cook,note:r.note,items:[]});m.get(r.id).items.push(r)}
+  return[...m.values()].sort((a,b)=>b.at-a.at);
+}
+function aggregate(){
+  const g=new Map();
+  for(const r of st.rows){if(st.aloc!=='Toate'&&r.loc!==st.aloc)continue;
+    const k=(st.grp==='sup'?r.sup:r.cat)||(st.grp==='sup'?NOSUP:NOCAT);
+    if(!g.has(k))g.set(k,new Map());const m=g.get(k);const key=norm(r.name)+'|'+r.unit;
+    if(!m.has(key))m.set(key,{name:r.name,unit:r.unit,by:{},tot:0});const x=m.get(key);x.by[r.loc]=(x.by[r.loc]||0)+(+r.qty||0);x.tot+=(+r.qty||0)}
+  return[...g].map(([g,m])=>({g,rows:[...m.values()].sort((a,b)=>a.name.localeCompare(b.name,'ro'))})).sort((a,b)=>(a.g===NOSUP||a.g===NOCAT)-(b.g===NOSUP||b.g===NOCAT)||a.g.localeCompare(b.g,'ro'));
+}
+function groupText(gr){
+  const p=[(st.grp==='sup'?'Comandă ':'')+gr.g+' – pentru '+dayName(st.date)+', '+roDate(st.date)];
+  for(const L of locsShown()){const rs=gr.rows.filter(r=>r.by[L]);if(!rs.length)continue;p.push('','*'+L+'*',...rs.map(r=>'- '+r.name+': '+fmtQ(r.by[L])+' '+r.unit))}
+  return p.join('\n');
+}
+function render(){
+  $('#adate').value=st.date;
+  $('#aloc').innerHTML=chipRow([['Toate','Ambele'],...LOCS.map(l=>[l,l])],st.aloc);
+  $('#agrp').innerHTML=chipRow([['sup','Furnizor'],['cat','Categorie']],st.grp);
+  if(!st.loaded){$('#groups').innerHTML='<div class="empty">Se încarcă…</div>';$('#figs').innerHTML='';$('#alist').innerHTML='';return}
+  const os=orders(),out=aggregate(),Ls=locsShown();
+  $('#figs').innerHTML=[[os.length,'necesare pentru '+roDate(st.date)],...LOCS.map(L=>[new Set(st.rows.filter(r=>r.loc===L).map(r=>r.id)).size,'din '+L]),[out.reduce((s,g)=>s+g.rows.length,0),'produse distincte']].map(([n,l])=>`<div class="fig1"><b>${n}</b><span>${esc(l)}</span></div>`).join('');
+  $('#groups').innerHTML=out.length?out.map((gr,gi)=>`<div class="ticket perf"><div class="thead"><h3>${esc(gr.g)}</h3><button type="button" data-copy="${gi}">Copiază</button></div><table class="stack"><thead><tr><th>Produs</th>${Ls.map(L=>`<th class="n">${esc(L)}</th>`).join('')}${Ls.length>1?'<th class="n">Total</th>':''}</tr></thead><tbody>${gr.rows.map(r=>`<tr><td>${esc(r.name)}</td>${Ls.map(L=>`<td class="n">${r.by[L]?fmtQ(r.by[L])+' '+esc(r.unit):''}</td>`).join('')}${Ls.length>1?`<td class="n tot">${fmtQ(r.tot)} ${esc(r.unit)}</td>`:''}</tr>`).join('')}</tbody></table></div>`).join(''):'<div class="empty ticket">Niciun necesar pentru '+esc(roDate(st.date))+'.</div>';
+  $('#groups').onclick=e=>{const b=e.target.closest('button[data-copy]');if(b)copy(groupText(out[+b.dataset.copy]))};
+  $('#copyAll').onclick=()=>{if(!out.length){toast('Nu există necesare.');return}copy(out.map(groupText).join('\n\n— — —\n\n'))};
+  $('#alist').innerHTML=os.length?os.map(o=>`<div class="o"><div class="meta"><div><b>${esc(o.cook)}</b> · ${esc(o.loc)} · <span class="muted">${o.at?hhmm(o.at):''}</span></div></div>${o.note?`<div class="note">${esc(o.note)}</div>`:''}<ul>${o.items.map(i=>`<li>${esc(i.name)}: <b>${fmtQ(i.qty)} ${esc(i.unit)}</b></li>`).join('')}</ul></div>`).join(''):'<div class="empty">Nimic de afișat.</div>';
+}
+show(!!st.pin);render();if(st.pin)load();
+}
+</script>
+</body>
+</html>

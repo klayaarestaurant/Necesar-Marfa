@@ -106,6 +106,7 @@ dialog textarea{min-height:260px;font-size:14px}
 a.pri{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;font-size:17px;font-weight:600;border-radius:10px;background:var(--acc);color:var(--accInk);text-decoration:none}
 a.pri[aria-disabled=true]{opacity:.5;pointer-events:none}
 .bar a.pri,.bar button{white-space:nowrap}@media(max-width:420px){.bar{gap:6px}.bar a.pri{padding:0 14px;font-size:16px}.bar .ghost{padding:0 6px}.bar .sum{font-size:13px}}
+button.pri.dim{opacity:.55}#done[hidden]{display:none!important}
 .prev{white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;background:var(--steel);padding:12px;border-radius:10px;margin:0}
 </style>
 </head>
@@ -145,8 +146,9 @@ a.pri[aria-disabled=true]{opacity:.5;pointer-events:none}
     <textarea id="onote" placeholder="ex. roșiile să fie mai tari, livrare până la 9"></textarea>
   </div>
   <div class="ticket">
-    <div class="thead"><h2>Mesajul care se trimite</h2><button type="button" id="copyMsg">Copiază</button></div>
+    <div class="thead"><h2>Rezumat</h2><button type="button" id="copyMsg">Copiază</button></div>
     <pre class="prev" id="prev"></pre>
+    <p class="muted" id="waAlt" hidden style="margin:10px 0 0">Dacă nu merge internetul de date, poți copia textul și să-l trimiți pe WhatsApp.</p>
   </div>
 </section>
 </main>
@@ -154,9 +156,12 @@ a.pri[aria-disabled=true]{opacity:.5;pointer-events:none}
   <div class="sum"><b id="cartN">0</b> produse</div>
   <button type="button" class="ghost" id="clearCart">Golește</button>
   <a class="pri" id="send" href="#" target="_blank" rel="noopener">Trimite pe WhatsApp</a>
+  <button type="button" class="pri" id="sendDirect" hidden>Trimite necesarul</button>
 </div>
 <div class="toast" id="toast" hidden></div>
+<dialog id="done" hidden style="display:block;position:fixed;inset:auto 0 50% 0;margin:auto;z-index:30;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.25)"><h2 style="color:var(--ok)">✓ Trimis</h2><p id="doneTxt"></p><button type="button" class="pri" id="doneOk">OK</button></dialog>
 <dialog id="dlg"><h3>Text de copiat</h3><p class="muted">Selectează textul și copiază-l.</p><textarea id="dlgX" readonly></textarea><div class="row" style="margin-top:10px"><button type="button" id="dlgC">Închide</button></div></dialog>
+<script src="config.js"></script>
 <script>
 {
 let CATALOG=[{"id": "s01", "name": "Roșii", "unit": "kg", "cat": "Legume", "sup": ""}, {"id": "s02", "name": "Castraveți", "unit": "kg", "cat": "Legume", "sup": ""}, {"id": "s03", "name": "Ardei gras", "unit": "kg", "cat": "Legume", "sup": ""}, {"id": "s04", "name": "Ceapă", "unit": "kg", "cat": "Legume", "sup": ""}, {"id": "s05", "name": "Usturoi", "unit": "kg", "cat": "Legume", "sup": ""}, {"id": "s06", "name": "Cartofi", "unit": "kg", "cat": "Legume", "sup": ""}, {"id": "s07", "name": "Morcovi", "unit": "kg", "cat": "Legume", "sup": ""}, {"id": "s08", "name": "Varză", "unit": "buc", "cat": "Legume", "sup": ""}, {"id": "s09", "name": "Salată verde", "unit": "buc", "cat": "Legume", "sup": ""}, {"id": "s10", "name": "Pătrunjel", "unit": "legătură", "cat": "Legume", "sup": ""}, {"id": "s11", "name": "Mărar", "unit": "legătură", "cat": "Legume", "sup": ""}, {"id": "s12", "name": "Ciuperci", "unit": "kg", "cat": "Legume", "sup": ""}, {"id": "s13", "name": "Lămâi", "unit": "kg", "cat": "Legume", "sup": ""}, {"id": "s14", "name": "Piept de pui", "unit": "kg", "cat": "Carne", "sup": ""}, {"id": "s15", "name": "Pulpe de pui", "unit": "kg", "cat": "Carne", "sup": ""}, {"id": "s16", "name": "Ceafă de porc", "unit": "kg", "cat": "Carne", "sup": ""}, {"id": "s17", "name": "Carne tocată mixtă", "unit": "kg", "cat": "Carne", "sup": ""}, {"id": "s18", "name": "Mici", "unit": "buc", "cat": "Carne", "sup": ""}, {"id": "s19", "name": "Lapte", "unit": "l", "cat": "Lactate", "sup": ""}, {"id": "s20", "name": "Smântână", "unit": "kg", "cat": "Lactate", "sup": ""}, {"id": "s21", "name": "Brânză telemea", "unit": "kg", "cat": "Lactate", "sup": ""}, {"id": "s22", "name": "Cașcaval", "unit": "kg", "cat": "Lactate", "sup": ""}, {"id": "s23", "name": "Unt", "unit": "kg", "cat": "Lactate", "sup": ""}, {"id": "s24", "name": "Ouă", "unit": "buc", "cat": "Lactate", "sup": ""}, {"id": "s25", "name": "Ulei floarea-soarelui", "unit": "l", "cat": "Băcănie", "sup": ""}, {"id": "s26", "name": "Făină", "unit": "kg", "cat": "Băcănie", "sup": ""}, {"id": "s27", "name": "Zahăr", "unit": "kg", "cat": "Băcănie", "sup": ""}, {"id": "s28", "name": "Sare", "unit": "kg", "cat": "Băcănie", "sup": ""}, {"id": "s29", "name": "Orez", "unit": "kg", "cat": "Băcănie", "sup": ""}, {"id": "s30", "name": "Paste", "unit": "kg", "cat": "Băcănie", "sup": ""}, {"id": "s31", "name": "Bulion", "unit": "buc", "cat": "Băcănie", "sup": ""}, {"id": "s32", "name": "Piper măcinat", "unit": "pachet", "cat": "Băcănie", "sup": ""}, {"id": "s33", "name": "Pâine", "unit": "buc", "cat": "Panificație", "sup": ""}, {"id": "s34", "name": "Chifle", "unit": "buc", "cat": "Panificație", "sup": ""}, {"id": "s35", "name": "Detergent vase", "unit": "l", "cat": "Curățenie", "sup": ""}, {"id": "s36", "name": "Saci menajeri", "unit": "pachet", "cat": "Curățenie", "sup": ""}, {"id": "s37", "name": "Prosoape hârtie", "unit": "bax", "cat": "Curățenie", "sup": ""}];
@@ -195,7 +200,33 @@ function refresh(){
   $('#cartN').textContent=n;$('#cartInfo').textContent=n?n+' alese':'';
   const m=message();$('#prev').textContent=n?m:'Alege produse ca să vezi mesajul.';
   const a=$('#send');a.href=ok?'https://wa.me/?text='+encodeURIComponent(m):'#';a.setAttribute('aria-disabled',ok?'false':'true');
+  $('#sendDirect').classList.toggle('dim',!ok);
 }
+const API=(window.NECESAR_API||'').trim();
+if(API){$('#send').hidden=true;$('#send').style.display='none';$('#sendDirect').hidden=false;$('#waAlt').hidden=false}
+function why(){return !st.loc?'Alege bucătăria.':!st.cook?'Scrie-ți numele.':'Alege cel puțin un produs.'}
+function orderItems(){
+  const out=[];
+  for(const[id,q]of Object.entries(st.cart)){const p=byId(id);if(p&&q>0)out.push({name:p.name,qty:q,unit:p.unit,cat:p.cat||'',sup:p.sup||''})}
+  for(const x of st.extra)out.push({name:x.name,qty:x.qty,unit:x.unit,cat:'',sup:'',nou:true});
+  return out;
+}
+let sending=false;
+$('#sendDirect').addEventListener('click',async()=>{
+  if(!(count()&&st.loc&&st.cook)){toast(why());return}
+  if(sending)return;sending=true;const b=$('#sendDirect');b.disabled=true;b.textContent='Se trimite…';
+  const id='o'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  const body={id,date:st.date,loc:st.loc,cook:st.cook,note:st.note.trim(),items:orderItems()};
+  try{
+    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+    const j=await r.json();if(!j.ok)throw new Error(j.error||'eroare');
+    st.cart={};st.extra=[];st.note='';$('#onote').value='';save();renderProducts();renderExtra();
+    $('#done').hidden=false;$('#doneTxt').textContent='Necesarul pentru '+dayName(st.date)+' '+roDate(st.date)+' a fost trimis. Mulțumim!';
+    $('#done').scrollIntoView({block:'center'});
+  }catch(e){toast('Nu s-a trimis. Verifică internetul și încearcă din nou.')}
+  finally{sending=false;b.disabled=false;b.textContent='Trimite necesarul'}
+});
+$('#doneOk').onclick=()=>{$('#done').hidden=true;scrollTo(0,0)};
 $('#send').addEventListener('click',e=>{if($('#send').getAttribute('aria-disabled')==='true'){e.preventDefault();toast(!st.loc?'Alege bucătăria.':!st.cook?'Scrie-ți numele.':'Alege cel puțin un produs.')}});
 
 function renderLoc(){for(const b of document.querySelectorAll('#locSeg button'))b.classList.toggle('on',b.dataset.loc===st.loc)}

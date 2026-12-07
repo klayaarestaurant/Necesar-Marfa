@@ -1,0 +1,1 @@
+window.NECESAR_API="";
