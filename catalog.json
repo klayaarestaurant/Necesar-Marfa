@@ -109,7 +109,7 @@
    "cat": "Carne / لحمة",
    "id": "s16",
    "name": "Ceafă de porc / اتشفا",
-   "sup": "",
+   "sup": "Manomir",
    "unit": "kg"
   },
   {
@@ -356,6 +356,573 @@
    "name": "لحمه (أسياخ)",
    "sup": "بوخارست",
    "unit": "cutie"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m000",
+   "name": "Sirop Monin flori de soc 0,7L",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m001",
+   "name": "Bicarbonat de sodiu Dr. Oetker 1,5kg",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m002",
+   "name": "Chimion măcinat 180g",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m003",
+   "name": "Nucșoară întreagă 400g",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m004",
+   "name": "Rolă hârtie bucătărie 100m",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m005",
+   "name": "Ketchup dulce 10kg",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m006",
+   "name": "Ketchup dulce 5kg",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m007",
+   "name": "Maioneză 5kg",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m008",
+   "name": "Muștar 5kg",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m009",
+   "name": "Sos barbeque Hellmann's 984g",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m010",
+   "name": "Cașcaval pane triunghiuri 1kg",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m011",
+   "name": "Cașcaval Rucăr calup",
+   "sup": "Metro / مترو",
+   "unit": "kg"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m012",
+   "name": "Mix brânză rasă 1kg",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m013",
+   "name": "Parmigiano ras 500g",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m014",
+   "name": "Miez de nucă 1kg",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m015",
+   "name": "Migdale coapte 1kg",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m016",
+   "name": "Sfeclă roșie 1kg",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m017",
+   "name": "Oțet 1L",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m018",
+   "name": "Smântână pt. gătit Gran Cucina 1L",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m019",
+   "name": "Piure Monin 1L",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m020",
+   "name": "Suc Santal mere verzi 1L",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m021",
+   "name": "Ciuperci tăiate 2,55kg",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m022",
+   "name": "Roșii întregi decojite 2,5kg",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m023",
+   "name": "Murături asortate 2,85kg",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m024",
+   "name": "Zahăr brun plicuri 200x5g",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m025",
+   "name": "Miere porții 20g",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m026",
+   "name": "Miere salcâm 900g",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m027",
+   "name": "Făină Caputo 00 25kg",
+   "sup": "Metro / مترو",
+   "unit": "sac"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m028",
+   "name": "Înghețată vanilie 2kg",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m029",
+   "name": "Dulceață vișine 335g",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m030",
+   "name": "Dulceață afine 340g",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m031",
+   "name": "Ferrero Rocher 375g",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m032",
+   "name": "Nutella 3kg",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m033",
+   "name": "Drojdie uscată 4x10g",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m034",
+   "name": "Stafide 500g",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m035",
+   "name": "Tortilla 18cm",
+   "sup": "Metro / مترو",
+   "unit": "pachet"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m036",
+   "name": "Tortilla 25cm",
+   "sup": "Metro / مترو",
+   "unit": "pachet"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m037",
+   "name": "Telemea Eklekton 5kg",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m038",
+   "name": "Măsline negre feliate 1,55kg",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m039",
+   "name": "Castraveți murați Straubinger 9,7kg",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m041",
+   "name": "Pui alb Poussin",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m042",
+   "name": "Aripi de pui",
+   "sup": "Metro / مترو",
+   "unit": "kg"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m043",
+   "name": "Antricot de vită",
+   "sup": "Metro / مترو",
+   "unit": "kg"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m044",
+   "name": "Pulpă de vită vacuum",
+   "sup": "Metro / مترو",
+   "unit": "kg"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m045",
+   "name": "Dorada 2,25kg",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m046",
+   "name": "Lavrac file 900g",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m047",
+   "name": "Midii prefierte 907g",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m048",
+   "name": "Somon rondele",
+   "sup": "Metro / مترو",
+   "unit": "kg"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m049",
+   "name": "Șuncă pizza",
+   "sup": "Metro / مترو",
+   "unit": "kg"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m050",
+   "name": "Salam pizza",
+   "sup": "Metro / مترو",
+   "unit": "kg"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m051",
+   "name": "Salam pizza picant",
+   "sup": "Metro / مترو",
+   "unit": "kg"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m052",
+   "name": "Bacon afumat",
+   "sup": "Metro / مترو",
+   "unit": "kg"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m053",
+   "name": "Busuioc 300g",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m054",
+   "name": "Busuioc caserolă 30g",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m055",
+   "name": "Mentă 300g",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m056",
+   "name": "Salată crocantă 500g",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m057",
+   "name": "Salată mozaic 500g",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m058",
+   "name": "Salată siciliană 500g",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m059",
+   "name": "Ardei iute verde 500g",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m060",
+   "name": "Ardei kapia roșu",
+   "sup": "Metro / مترو",
+   "unit": "kg"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m061",
+   "name": "Lime",
+   "sup": "Metro / مترو",
+   "unit": "kg"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m062",
+   "name": "Portocale",
+   "sup": "Metro / مترو",
+   "unit": "kg"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m063",
+   "name": "Portocale pt. suc",
+   "sup": "Metro / مترو",
+   "unit": "kg"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m064",
+   "name": "Rodii",
+   "sup": "Metro / مترو",
+   "unit": "kg"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m065",
+   "name": "Vinete",
+   "sup": "Metro / مترو",
+   "unit": "kg"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m066",
+   "name": "Sare gemă iodată 1kg",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m067",
+   "name": "Domestos dezinfectant 5L",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m068",
+   "name": "Degresant Chanteclair 750ml",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m069",
+   "name": "Spray Chanteclair bicarbonat 750ml",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m071",
+   "name": "Sano Forte Plus 750ml",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m072",
+   "name": "Bureți de vase",
+   "sup": "Metro / مترو",
+   "unit": "pachet"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m073",
+   "name": "Spălătoare spirală",
+   "sup": "Metro / مترو",
+   "unit": "pachet"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m074",
+   "name": "Lavete microfibră",
+   "sup": "Metro / مترو",
+   "unit": "pachet"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m075",
+   "name": "Mănuși protecție",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m076",
+   "name": "Sacoșe maieu",
+   "sup": "Metro / مترو",
+   "unit": "pachet"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m077",
+   "name": "Sacoșă termoizolantă",
+   "sup": "Metro / مترو",
+   "unit": "buc"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m078",
+   "name": "Pungi vidare 25x35",
+   "sup": "Metro / مترو",
+   "unit": "pachet"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m079",
+   "name": "Sosiere cu capac 60ml",
+   "sup": "Metro / مترو",
+   "unit": "pachet"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m080",
+   "name": "Bețe cocktail",
+   "sup": "Metro / مترو",
+   "unit": "pachet"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m081",
+   "name": "Pahare apă 280ml",
+   "sup": "Metro / مترو",
+   "unit": "pachet"
+  },
+  {
+   "cat": "De sortat",
+   "id": "m082",
+   "name": "Stea decor hârtie roșie",
+   "sup": "Metro / مترو",
+   "unit": "buc"
   }
  ]
 }
