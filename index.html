@@ -219,11 +219,11 @@ $('#sendDirect').addEventListener('click',async()=>{
   const body={id,date:st.date,loc:st.loc,cook:st.cook,note:st.note.trim(),items:orderItems()};
   try{
     const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
-    const j=await r.json();if(!j.ok)throw new Error(j.error||'eroare');
+    const t=await r.text();let j;try{j=JSON.parse(t)}catch(_){throw new Error('HTTP '+r.status+': '+t.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,120))}if(!j.ok)throw new Error(j.error||'eroare');
     st.cart={};st.extra=[];st.note='';$('#onote').value='';save();renderProducts();renderExtra();
     $('#done').hidden=false;$('#doneTxt').textContent='Necesarul pentru '+dayName(st.date)+' '+roDate(st.date)+' a fost trimis. Mulțumim!';
     $('#done').scrollIntoView({block:'center'});
-  }catch(e){toast('Nu s-a trimis. Verifică internetul și încearcă din nou.')}
+  }catch(e){toast('Nu s-a trimis. Verifică internetul și încearcă din nou. ('+(e&&e.message||e)+')')}
   finally{sending=false;b.disabled=false;b.textContent='Trimite necesarul'}
 });
 $('#doneOk').onclick=()=>{$('#done').hidden=true;scrollTo(0,0)};
